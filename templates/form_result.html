@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Результат формы - Спасибо!</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="form-result">
+    {% block content %}
+    <div class="form-result__container">
+        <h1>Спасибо за заполнение формы!</h1>
+        
+        <div class="form-result__success">
+            Ваши данные успешно отправлены. Мы свяжемся с вами в ближайшее время.
+        </div>
+        
+        <div class="form-result__details">
+            <div class="form-result__item">
+                <span class="form-result__label">Ваше имя</span>
+                <div class="form-result__value">{{ name }}</div>
+            </div>
+            
+            <div class="form-result__item">
+                <span class="form-result__label">Электронная почта</span>
+                <div class="form-result__value">{{ email }}</div>
+            </div>
+            
+            <div class="form-result__item">
+                <span class="form-result__label">Адрес доставки</span>
+                <div class="form-result__value">{{ address }}</div>
+            </div>
+            
+            <div class="form-result__item">
+                <span class="form-result__label">Дата доставки</span>
+                <div class="form-result__value">{{ date }}</div>
+            </div>
+        </div>
+    </div>
+    {% endblock %}
+</body>
+</html>
